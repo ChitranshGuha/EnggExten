@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environment (never commit — it's huge and machine-specific)
+.venv/
+
+# Local data (the SQLite DB is runtime state, not source)
+data/
+*.db
+
+# Scratch/experiment files (keep them local)
+scratch_*.py
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
