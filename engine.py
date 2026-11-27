@@ -6,8 +6,6 @@ from llm import generate
 DEX_PERSONA = "You are Dex, Dev's engineering copilot. Be direct, technical, concise."
 
 def chat(session_id: str, user_text: str, llm=generate) -> str:
-    # 1. log the user's turn
-    add_message(session_id, "user", user_text)
 
     # 2. build RAG context for THIS input
     context = build_context(session_id, user_text)
@@ -17,6 +15,9 @@ def chat(session_id: str, user_text: str, llm=generate) -> str:
 
     # 4. call the (possibly injected) LLM
     reply = llm(user_text, system=system)
+
+    # 1. log the user's turn
+    add_message(session_id, "user", user_text)
 
     # 5. log Dex's reply
     add_message(session_id, "assistant", reply)
