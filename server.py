@@ -1,0 +1,31 @@
+# server.py
+from fastapi import FastAPI, HTTPException 
+import requests
+from pydantic import BaseModel
+from engine import chat
+from fastapi.responses import FileResponse
+
+app = FastAPI(title="Dex")
+
+# --- Pydantic models: typed shapes for the request & response ---
+class ChatRequest(BaseModel):
+    session_id: str
+    text: str
+
+class ChatResponse(BaseModel):
+    reply: str
+
+@app.get("/")
+def index():
+    return FileResponse("static/index.html")
+
+# --- The endpoint ---
+@app.post("/chat", response_model=ChatResponse)
+def chat_endpoint(req: ChatRequest) -> ChatResponse:
+    try:
+        reply = chat(req.session_id, req.text)
+        return ChatResponse(reply=reply)
+    except requests.exceptions.RequestException as e:
+        # TODO: the LLM/Ollama is unreachable or has no model.
+        #       Instead of crashing, raise a clean HTTP error:
+        raise HTTPException(status_code=503, detail="Dex's brain (LLM) is unavailable.")
