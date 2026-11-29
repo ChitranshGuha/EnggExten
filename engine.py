@@ -2,8 +2,10 @@
 from memory.ledger import add_message
 from memory.context import build_context
 from llm import generate
+from pathlib import Path
 
-DEX_PERSONA = "You are Dex, Dev's engineering copilot. Be direct, technical, concise."
+# DEX_PERSONA = Path("persona.md").read_text(encoding="utf-8")
+DEX_PERSONA = Path("persona1b.md").read_text(encoding="utf-8")
 
 def chat(session_id: str, user_text: str, llm=generate) -> str:
 
