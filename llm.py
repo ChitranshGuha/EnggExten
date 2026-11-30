@@ -2,7 +2,7 @@
 import requests
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
-MODEL = "llama3.2:1b"
+MODEL = "llama3.2:3b"
 
 def _ollama_generate(prompt: str, system: str) -> str:
     payload = {
