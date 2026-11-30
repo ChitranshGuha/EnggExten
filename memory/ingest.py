@@ -12,9 +12,11 @@ EXTRACT_PROMPT = (
 def ingest(user_text:str,reply:str)->list[str]:
     prompt = EXTRACT_PROMPT.format(user=user_text,reply=reply)
     raw = generate(prompt,system="You extract durable facts. Be precise")
-    if raw.strip()=="":
+    cleaned = raw.strip()
+    if not cleaned or cleaned.upper().startswith("NONE"):
         return []
-    lines = [s.strip() for s in raw.split('.') if s.split()]
+    lines = [s.strip(" -•\t") for s in cleaned.split("\n") if s.strip()]
+    lines = [l for l in lines if len(l)>5]
     for l in lines:
         add_memory(l)
     return lines
