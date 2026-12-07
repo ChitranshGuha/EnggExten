@@ -62,3 +62,26 @@ def get_recent(session_id: str, limit: int = 8) -> list:
     conn.close()
     return list(reversed(rows))   # DB gave newest-first; flip to oldest→newest for the LLM
 
+def get_messages_to_summarize(session_id:str,last_summarized_id:int,keep_recent:int=6)-> list:
+    conn = get_conn()
+    cursor = conn.cursor()
+    #message id nikal rhe hai jiske baad se purane hojayenge
+    cursor.execute(
+        "SELECT id FROM messages WHERE session_id = ? ORDER BY id DESC LIMIT 1 OFFSET ?",
+        (session_id,keep_recent-1),
+    )
+    row = cursor.fetchone()
+    if row is None:
+        conn.close()
+        return []
+    window_floor = row["id"]
+    #sare messages ki list bana di uss pichle id se chote uptill last_summarized_id
+    cursor.execute(
+        """SELECT id, role, content FROM messages
+        WHERE session_id = ? AND id > ? AND id < ?
+        ORDER BY id ASC""",
+        (session_id,last_summarized_id,window_floor),
+    )
+    rows = cursor.fetchall()
+    conn.close()
+    return rows
