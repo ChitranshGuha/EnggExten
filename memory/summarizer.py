@@ -51,7 +51,7 @@ def save_summary(session_id:str, summary:str, last_id:int):
     cursor = conn.cursor()
     cursor.execute("""
     INSERT INTO summaries (session_id,summary,last_summarized_id,updated_at)
-    VALUES (?,?,?,datetime('now))
+    VALUES (?,?,?,datetime('now'))
     ON CONFLICT(session_id) DO UPDATE SET
     summary = excluded.summary,
     last_summarized_id = excluded.last_summarized_id,
