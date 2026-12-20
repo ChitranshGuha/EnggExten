@@ -77,13 +77,13 @@ def save_summary(session_id:str, summary:str, last_id:int):
 def summarize_if_needed(session_id:str,keep_recent:int=6):
     state = get_summary(session_id) #{"summary":.......,"last_summarized_id":......}
     aged = get_messages_to_summarize(session_id,state["last_summarized_id"],keep_recent)
-    if aged is {}:
+    if not aged:
         return 
     turn_text = "\n".join(f"{r['role']}:{r['content']}" for r in aged)
     # \n joined after each line
     prompt = SUMMARIZE_PROMPT.format(
         old_summary = state["summary"] or "none yet",
-        turn = turn_text,
+        turns = turn_text,
     )
     
     new_summary = generate(prompt,system="you write concise running summaries.").strip()
