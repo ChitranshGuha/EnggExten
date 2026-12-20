@@ -3,15 +3,19 @@ from llm import generate
 import re
 
 EXTRACT_PROMPT = (
-    "Extract durable facts DEV STATED ABOUT HIMSELF (job, skills, preferences, goals, decisions).\n"
-    "Rules: Output ONLY the facts, one per line. NO preamble, NO numbering, NO commentary. "
-    "Do NOT output what Dex said or did. Do NOT output negatives like 'Dev did not mention...'. "
-    "If there are no such facts, output exactly: NONE\n\n"
-    "Dev said: {user}\nDex replied: {reply}"
+    "Extract durable facts that Dev explicitly stated about himself in the message below"
+    "(job, skills, preferences, goals, plans, decisions).\n"
+    "Rules:\n"
+    "- Write each fact in third person, starting with 'Dev', example 'Dev works at Quantiphi.'\n"
+    "- One fact per line. No preamble, no numbering, no commentary.\n"
+    "- If there are no such fact, output exactly: NONE\n\n"
+    "Dev said: {user}"
 )
+    # "Dev said: {user}\nDex replied: {reply}"
 
 def ingest(user_text:str,reply:str)->list[str]:
-    prompt = EXTRACT_PROMPT.format(user=user_text,reply=reply)
+    # prompt = EXTRACT_PROMPT.format(user=user_text,reply=reply)
+    prompt = EXTRACT_PROMPT.format(user=user_text)
     raw = generate(prompt,system="You extract durable facts about Dev. Output only the facts. Be precise")
     cleaned = raw.strip()
     if not cleaned or cleaned.upper().startswith("NONE"):
