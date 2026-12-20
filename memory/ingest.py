@@ -7,6 +7,7 @@ EXTRACT_PROMPT = (
     "(job, skills, preferences, goals, plans, decisions).\n"
     "Rules:\n"
     "- Write each fact in third person, starting with 'Dev', example 'Dev works at Quantiphi.'\n"
+    "- Only include what Dev literally said. Do NOT guess, infer or add details.\n"
     "- One fact per line. No preamble, no numbering, no commentary.\n"
     "- If there are no such fact, output exactly: NONE\n\n"
     "Dev said: {user}"
