@@ -19,6 +19,7 @@ SCHEMA = """
 
 SUMMARIZE_PROMPT = (
     "You maintain a running summary of a conversation between Dev and his AI, Dex.\n\n"
+    "Always refer to the user as Dev, never as 'a user' or 'the user'.\n\n"
     "Existing summary (may be empty):\n{old_summary}\n\n"
     "New messages that just scrolled out of recent view:\n{turns}\n\n"
     "Rewrite the running summary so it incorporates the new messages. "
