@@ -1,11 +1,11 @@
 # memory/context.py
 from memory.ledger import get_recent
 from memory.vector_store import search
-
+from memory.summarizer import get_summary, KEEP_RECENT
 RELEVANCE_FLOOR = 0.25   # ignore semantic hits weaker than this
 
 def build_context(session_id: str, user_prompt: str,
-                  n_recent: int = 6, k_facts: int = 3) -> str:
+                  n_recent: int = KEEP_RECENT, k_facts: int = 3) -> str:
     # 1. SHORT-TERM: recent verbatim turns from the Ledger
     recent = get_recent(session_id, n_recent)          # list of rows: role/content/created_at
 
@@ -28,8 +28,18 @@ def build_context(session_id: str, user_prompt: str,
     #   "## Recent conversation\nuser: ...\nassistant: ..."
     # then return the two joined with a blank line between.
     # "\n".join(["a", "b", "c"])   # → "a\nb\nc"   pass a LIST, get one string
-    Final_fact = "## Relevant facts about Dev\n-"+"\n-".join(facts)
-    Final_rec = "## Recent conversation\n"+"\n-".join(rec)
+    # Final_fact = "## Relevant facts about Dev\n-"+"\n-".join(facts)
+    # Final_rec = "## Recent conversation\n"+"\n-".join(rec)
     
-
-    return Final_fact + "\n" + Final_rec
+    #adding summary tooo in the picture
+    summary = get_summary(session_id)["summary"]
+    sections = []
+    if summary:
+        sections.append("## conversation so far\n"+summary)
+    if facts:
+        sections.append("## relevant facts about DEV\n" + "\n".join(f"-{f}" for f in facts))
+    if rec:
+        sections.append("## Recent conversation\n"+"\n-".join(rec))
+    #section = summary - facts - recent 
+    return "\n\n".join(sections)        
+    # return Final_fact + "\n" + Final_rec

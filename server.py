@@ -6,10 +6,12 @@ from engine import chat
 from fastapi.responses import FileResponse
 from memory.ledger import init_db
 from memory.vector_store import init_vectors
+from memory.summarizer import init_summaries
 
 app = FastAPI(title="Dex")
 init_db()
 init_vectors()
+init_summaries()
 
 # --- Pydantic models: typed shapes for the request & response ---
 class ChatRequest(BaseModel):

@@ -4,6 +4,7 @@ from memory.context import build_context
 from llm import generate
 from pathlib import Path
 from memory.ingest import ingest
+from memory.summarizer import summarize_if_needed
 
 # DEX_PERSONA = Path("persona.md").read_text(encoding="utf-8")
 DEX_PERSONA = Path("persona1b.md").read_text(encoding="utf-8")
@@ -24,6 +25,8 @@ def chat(session_id: str, user_text: str, llm=generate) -> str:
 
     # 5. log Dex's reply
     add_message(session_id, "assistant", reply)
+
+    summarize_if_needed(session_id)
 
     #6. Ingest the user text
     ingest(user_text,reply)
