@@ -24,9 +24,9 @@ SUMMARIZE_PROMPT = (
     "New messages that just scrolled out of recent view:\n{turns}\n\n"
     "Rewrite the running summary so it incorporates the new messages.\n\n"
     "Keep it CONCISE (a short paragraph), factual, and in the third person about the conversation.\n\n"
-    "Output ONLY the updated summary — no preamble, no commentary.\n\n"
     "Keep only what matters later: topics Dev discussed, decisions and personal things Dev shared.\n\n"
     "Skip small talk and trivia (math, general-knowledge questions). Maximum 80 words.\n\n"
+    "Output ONLY the updated summary — no preamble, no commentary.\n\n"
 )
 
 def get_conn():
