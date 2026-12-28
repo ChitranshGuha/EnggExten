@@ -8,8 +8,10 @@ EXTRACT_PROMPT = (
     "Rules:\n"
     "- Write each fact in third person, starting with 'Dev', example 'Dev <verb> <detail>'\n"
     "- Only include what Dev literally said. Do NOT guess, infer or add details.\n"
+    "- Only save facts that will be true and useful weeks from now (job, people, preferences, goals, plans)\n"
+    "- A question is NOT a fact. One-off action and pleasantries are NOT facts\n"
     "- One fact per line. No preamble, no numbering, no commentary.\n"
-    "- If there are no such fact, output exactly: NONE\n\n"
+    "- Most messages contain zero or one fact. When in doubt, output NONE\n"
     "Dev said: {user}"
 )
     # "Dev said: {user}\nDex replied: {reply}"
@@ -27,7 +29,7 @@ def ingest(user_text:str,reply:str)->list[str]:
         if len(line)<=5:
             continue
         low = line.lower()
-        if low.startswith("here are") or "did not" in low or "not mention" in low:
+        if low.startswith("here are") or low.startswith("dev said") or "did not" in low or "not mention" in low:
             continue
         facts.append(line)
     for l in facts:
