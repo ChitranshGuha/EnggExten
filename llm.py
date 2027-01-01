@@ -13,7 +13,7 @@ def _groq_generate(prompt: str, system: str) -> str:
         raise RuntimeError("GROQ_API_KEY is not set, add it to .env")
     payload = {
         "model":GROQ_MODEL,
-        "message":[
+        "messages":[
             {"role":"system","content":system},
             {"role":"user","content":prompt},
         ],
