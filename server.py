@@ -24,7 +24,7 @@ if not DEX_TOKEN:
 bearer = HTTPBearer(auto_error=False)
 
 def require_token(creds: HTTPAuthorizationCredentials | None = Depends(bearer)):
-    if creds is None or secrets.compare_digest(creds.credentials,DEX_TOKEN):
+    if creds is None or not secrets.compare_digest(creds.credentials,DEX_TOKEN):
         raise HTTPException(status_code=401,detail="Invalid or missing token",headers={"WWW-Authenticate":"Bearer"})
 
 # --- Pydantic models: typed shapes for the request & response ---
@@ -46,6 +46,4 @@ def chat_endpoint(req: ChatRequest) -> ChatResponse:
         reply = chat(req.session_id, req.text)
         return ChatResponse(reply=reply)
     except requests.exceptions.RequestException as e:
-        # TODO: the LLM/Ollama is unreachable or has no model.
-        #       Instead of crashing, raise a clean HTTP error:
         raise HTTPException(status_code=503, detail="Dex's brain (LLM) is unavailable.")
