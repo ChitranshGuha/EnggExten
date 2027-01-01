@@ -143,6 +143,7 @@ Then browse to `http://<your-computer-IP>:8000` from your phone — use the Wi-F
 - [x] **Auth on `/chat`** — bearer token in `.env`, constant-time comparison, 401 on bad/missing token
 - [x] **Smart mode** — `/smart` prefix → Groq, prompt-only (data minimization), labelled in the UI
 - [x] **Markdown rendering** in the chat UI, HTML-escaped first so model output can't inject scripts
+- [x] **DuckDB analytics** - `analytics/wrapped.py`, "Dex Wrapped" stats over the ledger (OLTP SQLite -> OLAP DuckDB)
 
 ### Next
 **Usability**
@@ -152,9 +153,6 @@ Then browse to `http://<your-computer-IP>:8000` from your phone — use the Wi-F
 
 **Safety**
 - [ ] HTTPS on the LAN (the token currently travels unencrypted over Wi-Fi; Tailscale is already encrypted)
-
-**Data engineering**
-- [ ] DuckDB analytics over the ledger — OLAP vs OLTP: messages per day, topics over time, reply lengths *(explored in a local scratch script — "Dex Wrapped" — not yet part of the repo)*
 
 **Networking**
 - [ ] Replace Tailscale with raw WireGuard / Headscale — zero third party

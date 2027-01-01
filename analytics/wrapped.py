@@ -1,9 +1,10 @@
 import duckdb
-
+from pathlib import Path
+DB = Path(__file__).parent.parent/"data"/"dex.db"
 con = duckdb.connect()  # in-memory DuckDB, no server
 con.execute("INSTALL sqlite; LOAD sqlite;")  # extension that can read SQLite files
 con.execute(
-    "ATTACH 'data/dex.db' AS dex (TYPE SQLITE, READ_ONLY)"
+    f"ATTACH '{DB}' AS dex (TYPE SQLITE, READ_ONLY)"
 )  # your Dex DB, read-only
 
 
