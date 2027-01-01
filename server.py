@@ -19,12 +19,12 @@ init_summaries()
 
 load_dotenv()
 DEX_TOKEN = os.environ.get("DEX_TOKEN")
-if DEX_TOKEN is None:
+if not DEX_TOKEN:
     raise RuntimeError("DEX_TOKEN is not set, add it to .env :]")
 bearer = HTTPBearer(auto_error=False)
 
 def require_token(creds: HTTPAuthorizationCredentials | None = Depends(bearer)):
-    if creds.credentials is None or creds.credentials != DEX_TOKEN:
+    if creds is None or secrets.compare_digest(creds.credentials,DEX_TOKEN):
         raise HTTPException(status_code=401,detail="Invalid or missing token",headers={"WWW-Authenticate":"Bearer"})
 
 # --- Pydantic models: typed shapes for the request & response ---
