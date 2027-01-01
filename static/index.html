@@ -150,6 +150,19 @@
 
   const SESSION_ID = "web-" + Math.random().toString(36).slice(2, 8);
 
+  // --- auth: ask for the token once, remember it in this browser ---
+  const TOKEN_KEY = "dex_token";
+  function getToken(){
+    let t = null;
+    try { t = localStorage.getItem(TOKEN_KEY); } catch (_) {}
+    if (!t){
+      t = (window.prompt("Enter your Dex token:") || "").trim();
+      if (t){ try { localStorage.setItem(TOKEN_KEY, t); } catch (_) {} }
+    }
+    return t;
+  }
+  function forgetToken(){ try { localStorage.removeItem(TOKEN_KEY); } catch (_) {} }
+
   function setStatus(online){
     statusDot.classList.toggle("off", !online);
     statusTxt.textContent = online ? "Online" : "Brain offline";
@@ -195,10 +208,18 @@
     try {
       const resp = await fetch("/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + (getToken() || ""),
+        },
         body: JSON.stringify({ session_id: SESSION_ID, text }),
       });
       hideTyping();
+      if (resp.status === 401){
+        forgetToken();   // wrong/old token: drop it so the next send asks again
+        addMessage("🔒 Wrong or missing token. Send again to re-enter it.", "err");
+        return;          // server is fine, so don't flip the status to offline
+      }
       if (!resp.ok) throw new Error("Server " + resp.status);
       const data = await resp.json();
       addMessage(data.reply, "dex", "Dex");
