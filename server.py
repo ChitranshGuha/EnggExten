@@ -6,7 +6,7 @@ from fastapi import FastAPI, HTTPException, Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials 
 import requests
 from pydantic import BaseModel
-from engine import chat
+from engine import chat, parse_mode
 from fastapi.responses import FileResponse
 from memory.ledger import init_db
 from memory.vector_store import init_vectors
@@ -34,6 +34,7 @@ class ChatRequest(BaseModel):
 
 class ChatResponse(BaseModel):
     reply: str
+    mode: str
 
 @app.get("/")
 def index():
@@ -44,6 +45,7 @@ def index():
 def chat_endpoint(req: ChatRequest) -> ChatResponse:
     try:
         reply = chat(req.session_id, req.text)
-        return ChatResponse(reply=reply)
+        mode, _ = parse_mode(req.text)
+        return ChatResponse(reply=reply,mode=mode)
     except requests.exceptions.RequestException as e:
         raise HTTPException(status_code=503, detail="Dex's brain (LLM) is unavailable.")
