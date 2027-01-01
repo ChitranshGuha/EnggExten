@@ -131,7 +131,7 @@
 
     <form id="form">
       <div class="field">
-        <textarea id="input" rows="1" placeholder="Message Dex…" autocomplete="off" autofocus></textarea>
+        <textarea id="input" rows="1" placeholder="Message Dex…  (start with /smart for the cloud brain)" autocomplete="off" autofocus></textarea>
       </div>
       <button id="send" type="submit" aria-label="Send">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
@@ -222,7 +222,7 @@
       }
       if (!resp.ok) throw new Error("Server " + resp.status);
       const data = await resp.json();
-      addMessage(data.reply, "dex", "Dex");
+      addMessage(data.reply, "dex", data.mode === "smart" ? "Dex · ☁️ smart" : "Dex");
       setStatus(true);
     } catch (err) {
       hideTyping();
