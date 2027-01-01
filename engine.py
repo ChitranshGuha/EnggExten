@@ -41,7 +41,7 @@ def chat(session_id: str, user_text: str, llm=generate) -> str:
     summarize_if_needed(session_id)
 
     #6. Ingest the user text
-    ingest(user_text,reply)
+    ingest(question,reply)
     
     # 7. hand it back
     return reply
