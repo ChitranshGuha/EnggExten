@@ -17,3 +17,5 @@ scratch_*.py
 .DS_Store
 Thumbs.db
 .vscode/
+
+.env
